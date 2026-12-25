@@ -61,6 +61,10 @@ pnpm add-project -- --url https://example.com --title "Project Title" --date 202
 
 The script captures a screenshot, creates a thumbnail, stores both under `public/images/projects`, and inserts the project into `src/data/projects.ts`.
 
+## Dark Mode
+
+The site follows the system theme. The header toggle saves a different choice in `localStorage` (`theme`); switching back to the system theme removes it again. Colors are defined in `src/styles/global.css`, the browser UI colors in `src/lib/theme.ts`. Printouts always use the light theme.
+
 ## Map
 
 Set `PUBLIC_GOOGLE_MAPS_API_KEY` or the legacy `MAPS_KEY` on Netlify to render Google Static Maps. Without one of them, the contact page shows a visible missing-key warning.

@@ -7,6 +7,30 @@
   --color-suits-blue: #49a3df;
   --color-suits-gray: #646464;
   --color-suits-charcoal: #2e2e2e;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f4f6f7;
+  --color-hairline: rgba(0, 0, 0, 0.04);
+}
+
+/*
+ * Dark mode follows the system unless `data-theme` on <html> overrides it.
+ * Limited to screens so that printouts always use the light theme.
+ */
+@custom-variant dark {
+  @media screen and (prefers-color-scheme: dark) {
+    &:where(
+      :root:not([data-theme='light']),
+      :root:not([data-theme='light']) *
+    ) {
+      @slot;
+    }
+  }
+
+  @media screen {
+    &:where([data-theme='dark'], [data-theme='dark'] *) {
+      @slot;
+    }
+  }
 }
 
 @font-face {
@@ -30,8 +54,24 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: light;
+
+    @variant dark {
+      color-scheme: dark;
+      --color-suits-gray: #c4c4c4;
+      --color-surface: #1c1c1c;
+      --color-surface-muted: #262626;
+      --color-hairline: rgba(255, 255, 255, 0.08);
+    }
+  }
+
+  [data-theme-switching] * {
+    transition: none !important;
+  }
+
   html {
-    @apply bg-white font-sans text-suits-gray antialiased;
+    @apply bg-surface font-sans text-suits-gray antialiased;
     font-size: 16px;
     scroll-behavior: smooth;
     text-size-adjust: 100%;
@@ -70,7 +110,7 @@
   }
 
   .site-header {
-    @apply fixed top-0 z-20 w-full bg-white/95 shadow-[0_1px_0_rgba(0,0,0,0.04)] backdrop-blur;
+    @apply fixed top-0 z-20 w-full bg-surface/95 shadow-[0_1px_0_var(--color-hairline)] backdrop-blur;
   }
 
   .logo-link {
@@ -99,7 +139,7 @@
   }
 
   .mobile-menu {
-    @apply fixed inset-x-0 z-30 flex flex-col items-center justify-center gap-7 bg-white text-center;
+    @apply fixed inset-x-0 z-30 flex flex-col items-center justify-center gap-7 bg-surface text-center;
     top: 72px;
     height: calc(100svh - 72px);
   }
@@ -173,15 +213,20 @@
   }
 
   .static-map {
-    @apply relative block overflow-hidden bg-[#edf1f3] text-suits-gray;
+    @apply relative block overflow-hidden bg-surface-muted text-suits-gray;
   }
 
   .static-map img {
     @apply aspect-[32/9] min-h-56 w-full object-cover sm:min-h-0;
+    /*
+     * Inverting keeps the gray SUITS marker readable, unlike a dark map style.
+     * The alt text gets inverted too, so black ends up light.
+     */
+    @apply dark:text-black dark:hue-rotate-180 dark:invert-[0.88];
   }
 
   .static-map-missing {
-    @apply flex min-h-56 w-full items-center justify-center border-2 border-dashed border-suits-blue bg-[#f4f6f7] p-6 text-center text-[20px] font-bold text-suits-gray sm:aspect-[32/9] sm:min-h-0;
+    @apply flex min-h-56 w-full items-center justify-center border-2 border-dashed border-suits-blue bg-surface-muted p-6 text-center text-[20px] font-bold text-suits-gray sm:aspect-[32/9] sm:min-h-0;
   }
 
   .reference-link {

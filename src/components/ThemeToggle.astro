@@ -1,0 +1,100 @@
+---
+import Icon from '@/components/Icon.astro';
+---
+
+<button
+  id="theme-toggle"
+  class="icon-button noscript:hidden"
+  type="button"
+  aria-label="Farbschema wechseln"
+>
+  <Icon name="Moon" size={28} stroke-width={2.2} class="dark:hidden" />
+  <Icon name="Sun" size={28} stroke-width={2.2} class="hidden dark:block" />
+</button>
+
+<script>
+  import {
+    isTheme,
+    themeColors,
+    themeStorageKey,
+    type Theme,
+  } from '@/lib/theme';
+
+  const root = document.documentElement;
+  const toggle = document.querySelector<HTMLButtonElement>('#theme-toggle');
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const systemTheme = (): Theme => (systemDark.matches ? 'dark' : 'light');
+  const activeTheme = (): Theme =>
+    isTheme(root.dataset.theme) ? root.dataset.theme : systemTheme();
+
+  function readSavedTheme(): Theme | undefined {
+    try {
+      const saved = localStorage.getItem(themeStorageKey);
+      return isTheme(saved) ? saved : undefined;
+    } catch {
+      return undefined;
+    }
+  }
+
+  function saveTheme(theme: Theme | undefined) {
+    try {
+      if (theme) localStorage.setItem(themeStorageKey, theme);
+      else localStorage.removeItem(themeStorageKey);
+    } catch {
+      // Storage is blocked: the choice only lasts for this page view.
+    }
+  }
+
+  function updateLabel() {
+    const label =
+      activeTheme() === 'dark'
+        ? 'Zum hellen Design wechseln'
+        : 'Zum dunklen Design wechseln';
+    toggle?.setAttribute('aria-label', label);
+    toggle?.setAttribute('title', label);
+  }
+
+  /** Without a theme, the page follows the system setting. */
+  function applyTheme(theme: Theme | undefined) {
+    // Switch in one step instead of fading only the elements with transitions.
+    root.dataset.themeSwitching = '';
+    if (theme) root.dataset.theme = theme;
+    else delete root.dataset.theme;
+
+    document
+      .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
+      .forEach((meta) => {
+        const systemColor = meta.media.includes('dark') ? 'dark' : 'light';
+        meta.content = themeColors[theme ?? systemColor];
+      });
+    updateLabel();
+
+    void root.offsetHeight;
+    delete root.dataset.themeSwitching;
+  }
+
+  toggle?.addEventListener('click', () => {
+    const next: Theme = activeTheme() === 'dark' ? 'light' : 'dark';
+    // Choosing what the system already uses returns to following the system.
+    const override = next === systemTheme() ? undefined : next;
+    saveTheme(override);
+    applyTheme(override);
+  });
+
+  systemDark.addEventListener('change', updateLabel);
+
+  // Keep other open tabs in sync; the key is null when storage is cleared.
+  window.addEventListener('storage', (event) => {
+    if (event.key === themeStorageKey || event.key === null) {
+      applyTheme(readSavedTheme());
+    }
+  });
+
+  // Pages restored from the back/forward cache may hold an outdated theme.
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) applyTheme(readSavedTheme());
+  });
+
+  updateLabel();
+</script>

@@ -1,6 +1,7 @@
 ---
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
+import ThemeHead from '@/components/ThemeHead.astro';
 import '@/styles/global.css';
 
 interface Props {
@@ -23,7 +24,7 @@ const pageTitle = title === 'SUITS' ? title : `${title} | SUITS`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#ffffff" />
+    <ThemeHead />
     <link
       rel="preload"
       href="/fonts/work-sans-v7-latin-regular.woff2"

@@ -1,0 +1,29 @@
+---
+import { themeColors, themeStorageKey } from '@/lib/theme';
+---
+
+<meta name="color-scheme" content="light dark" />
+<meta
+  name="theme-color"
+  media="(prefers-color-scheme: light)"
+  content={themeColors.light}
+/>
+<meta
+  name="theme-color"
+  media="(prefers-color-scheme: dark)"
+  content={themeColors.dark}
+/>
+{/* Blocking on purpose: a saved theme has to apply before the first paint. */}
+<script is:inline define:vars={{ themeColors, themeStorageKey }}>
+  try {
+    const theme = localStorage.getItem(themeStorageKey);
+    if (theme === 'light' || theme === 'dark') {
+      document.documentElement.dataset.theme = theme;
+      document
+        .querySelectorAll('meta[name="theme-color"]')
+        .forEach((meta) => (meta.content = themeColors[theme]));
+    }
+  } catch {
+    // Storage is blocked: follow the system theme.
+  }
+</script>
