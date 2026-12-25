@@ -135,7 +135,7 @@
   }
 
   .icon-button {
-    @apply inline-flex h-12 w-12 items-center justify-center text-suits-gray transition-colors hover:text-suits-blue;
+    @apply inline-flex h-12 w-12 cursor-pointer items-center justify-center text-suits-gray transition-colors hover:text-suits-blue;
   }
 
   .mobile-menu {
