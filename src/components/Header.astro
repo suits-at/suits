@@ -24,6 +24,7 @@ const navItems = [
           <a
             href={item.href}
             class:list={[!item.section && pathname === item.href && 'active']}
+            aria-current={pathname === item.href ? 'page' : undefined}
           >
             {item.label}
           </a>
@@ -51,11 +52,14 @@ const navItems = [
     class="mobile-menu hidden lg:hidden"
     aria-label="Mobile Navigation"
   >
-    <a href="/#referenzen">Referenzen</a>
-    <a href="/ueber-mich/">Über mich</a>
-    <a href="/leistungen/">Leistungen</a>
-    <a href="/kontakt/">Kontakt</a>
-    <a href="/impressum/">Impressum</a>
+    {[...navItems, { href: '/impressum/', label: 'Impressum' }].map((item) => (
+      <a
+        href={item.href}
+        aria-current={pathname === item.href ? 'page' : undefined}
+      >
+        {item.label}
+      </a>
+    ))}
   </nav>
 </header>
 
@@ -78,4 +82,11 @@ const navItems = [
   });
 
   menu?.addEventListener('click', () => setMenu(false));
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || menu?.classList.contains('hidden')) return;
+    // Hiding the menu would otherwise drop the focus of a menu link.
+    if (menu?.contains(document.activeElement)) toggle?.focus();
+    setMenu(false);
+  });
 </script>
