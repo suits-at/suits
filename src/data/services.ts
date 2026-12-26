@@ -27,7 +27,7 @@ export const services = [
     title: 'Performance',
     icon: 'stopwatch',
     description:
-      'Die Ladezeiten einer Website sind schon lange eine wichtiger Teil der Suchmaschinenoptimierung. Eine schnelle Website erhöht auch die Userexperience enorm.',
+      'Die Ladezeiten einer Website sind schon lange ein wichtiger Teil der Suchmaschinenoptimierung. Eine schnelle Website erhöht auch die User Experience enorm.',
   },
   {
     title: 'Updates',

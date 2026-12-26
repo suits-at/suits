@@ -41,13 +41,13 @@ Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber. Des
 
 ##### Wie erfassen wir Ihre Daten?
 
-Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese mitteilen. Hierbei kann es sich z.B. um Daten handeln, die Sie in ein Kontaktformular eingeben.
+Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese mitteilen. Hierbei kann es sich z.B. um Daten handeln, die Sie uns per E-Mail senden.
 
 Andere Daten werden automatisch beim Besuch der Website durch unsere IT-Systeme erfasst. Das sind vor allem technische Daten (z.B. Internetbrowser, Betriebssystem oder Uhrzeit des Seitenaufrufs). Die Erfassung dieser Daten erfolgt automatisch, sobald Sie unsere Website betreten.
 
 ##### Wofür nutzen wir Ihre Daten?
 
-Ein Teil der Daten wird erhoben, um eine fehlerfreie Bereitstellung der Website zu gewährleisten. Andere Daten können zur Analyse Ihres Nutzerverhaltens verwendet werden.
+Ein Teil der Daten wird erhoben, um eine fehlerfreie Bereitstellung der Website zu gewährleisten. Daten, die Sie uns per E-Mail oder Telefon mitteilen, nutzen wir zur Bearbeitung Ihres Anliegens.
 
 ##### Welche Rechte haben Sie bezüglich Ihrer Daten?
 
@@ -55,11 +55,9 @@ Sie haben jederzeit das Recht unentgeltlich Auskunft über Herkunft, Empfänger 
 
 Außerdem haben Sie das Recht, unter bestimmten Umständen die Einschränkung der Verarbeitung Ihrer personenbezogenen Daten zu verlangen. Details hierzu entnehmen Sie der Datenschutzerklärung unter „Recht auf Einschränkung der Verarbeitung“.
 
-#### Analyse-Tools und Tools von Drittanbietern
+#### Cookies und Analyse-Tools
 
-Beim Besuch unserer Website kann Ihr Surf-Verhalten statistisch ausgewertet werden. Das geschieht vor allem mit Cookies und mit sogenannten Analyseprogrammen. Die Analyse Ihres Surf-Verhaltens erfolgt in der Regel anonym; das Surf-Verhalten kann nicht zu Ihnen zurückverfolgt werden. Sie können dieser Analyse widersprechen oder sie durch die Nichtbenutzung bestimmter Tools verhindern. Detaillierte Informationen dazu finden Sie in der folgenden Datenschutzerklärung.
-
-Sie können dieser Analyse widersprechen. Über die Widerspruchsmöglichkeiten werden wir Sie in dieser Datenschutzerklärung informieren.
+Diese Website verwendet keine Cookies und keine Analyse-Tools.
 
 ### 2. Allgemeine Hinweise und Pflichtinformationen
 
@@ -108,7 +106,7 @@ Sie haben das Recht, Daten, die wir auf Grundlage Ihrer Einwilligung oder in Erf
 
 #### SSL- bzw. TLS-Verschlüsselung
 
-Diese Seite nutzt aus Sicherheitsgründen und zum Schutz der Übertragung vertraulicher Inhalte, wie zum Beispiel Bestellungen oder Anfragen, die Sie an uns als Seitenbetreiber senden, eine SSL-bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie daran, dass die Adresszeile des Browsers von “http://” auf “https://” wechselt und an dem Schloss-Symbol in Ihrer Browserzeile.
+Diese Seite nutzt aus Sicherheitsgründen und zum Schutz der Übertragung vertraulicher Inhalte, wie zum Beispiel Anfragen, die Sie an uns als Seitenbetreiber senden, eine SSL-bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie daran, dass die Adresszeile des Browsers von “http://” auf “https://” wechselt und an dem Schloss-Symbol in Ihrer Browserzeile.
 
 Wenn die SSL- bzw. TLS-Verschlüsselung aktiviert ist, können die Daten, die Sie an uns übermitteln, nicht von Dritten mitgelesen werden.
 
@@ -133,9 +131,13 @@ Der Nutzung von im Rahmen der Impressumspflicht veröffentlichten Kontaktdaten z
 
 ### 3. Datenerfassung auf unserer Website
 
+#### Hosting
+
+Diese Website wird von Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA, gehostet. Beim Aufruf der Website verarbeitet Netlify in unserem Auftrag technische Daten wie Ihre IP-Adresse. Dabei können Daten in die USA übertragen werden. Netlify nimmt nach eigenen Angaben am EU-U.S. Data Privacy Framework teil und verwendet für Übermittlungen in Drittländer die Standardvertragsklauseln der Europäischen Kommission. Weitere Informationen finden Sie in der [Datenschutzerklärung von Netlify](https://www.netlify.com/privacy/).
+
 #### Server-Log-Dateien
 
-Der Provider der Seiten erhebt und speichert automatisch Informationen in so genannten Server-Log-Dateien, die Ihr Browser automatisch an uns übermittelt. Dies sind:
+Unser Hosting-Anbieter erhebt und speichert automatisch Informationen in so genannten Server-Log-Dateien, die Ihr Browser automatisch an uns übermittelt. Dies sind:
 
 - Browsertyp und Browserversion
 - verwendetes Betriebssystem
@@ -160,6 +162,6 @@ Die Verarbeitung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSG
 
 Die von Ihnen an uns per Kontaktanfragen übersandten Daten verbleiben bei uns, bis Sie uns zur Löschung auffordern, Ihre Einwilligung zur Speicherung widerrufen oder der Zweck für die Datenspeicherung entfällt (z. B. nach abgeschlossener Bearbeitung Ihres Anliegens). Zwingende gesetzliche Bestimmungen – insbesondere gesetzliche Aufbewahrungsfristen – bleiben unberührt.
 
-### 4. Google Static Maps und externe Kartenlinks
+### 4. Karte und externer Kartenlink
 
-Die Kontaktseite kann ein statisches Kartenbild von Google Static Maps laden. Anbieter ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Beim Laden des Kartenbildes können technische Daten wie Ihre IP-Adresse an Google übertragen werden. Zusätzlich verlinkt die Karte auf Google Maps; erst beim Öffnen dieses externen Links gelten die Datenschutzbestimmungen des jeweiligen Anbieters.
+Das Kartenbild auf der Kontaktseite ist Teil dieser Website. Beim Anzeigen werden keine Daten an einen Kartendienst übertragen. Das Bild ist mit Google Maps verlinkt. Anbieter ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Erst wenn Sie diesen Link öffnen, werden Daten an Google übertragen und es gelten die Datenschutzbestimmungen von Google.

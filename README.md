@@ -67,7 +67,7 @@ The site follows the system theme. The header toggle saves a different choice in
 
 ## Map
 
-Set `PUBLIC_GOOGLE_MAPS_API_KEY` or the legacy `MAPS_KEY` on Netlify to render Google Static Maps. Without one of them, the contact page shows a visible missing-key warning.
+The contact page shows a static map image, `public/images/map.webp`, with the SUITS logo placed over its center. The image was made from [basemap.at](https://basemap.at/) tiles (layer `bmaphidpi`, zoom 15, centered on 48.226668, 16.4225076) and has to be recreated if the address changes. The credit below the map is required by the license (CC BY 4.0).
 
 ## Agent Notes
 

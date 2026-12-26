@@ -1,6 +1,6 @@
 export const about = {
   title: 'Über mich',
-  image: '/images/uploads/sebastian-ulbel.jpg',
+  image: '/images/uploads/sebastian-ulbel.webp',
 } as const;
 
 export const contact = {

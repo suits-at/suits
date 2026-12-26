@@ -68,11 +68,17 @@ const navItems = [
   const menu = document.querySelector<HTMLElement>('#mobile-menu');
   const openIcon = document.querySelector<SVGElement>('.menu-open');
   const closeIcon = document.querySelector<SVGElement>('.menu-close');
+  const pageContent = document.querySelectorAll<HTMLElement>(
+    '.page-shell, .site-footer',
+  );
 
   function setMenu(open: boolean) {
     menu?.classList.toggle('hidden', !open);
     openIcon?.classList.toggle('hidden', open);
     closeIcon?.classList.toggle('hidden', !open);
+    // The menu covers the page, so keep focus and scrolling out of it.
+    pageContent.forEach((element) => (element.inert = open));
+    document.documentElement.classList.toggle('overflow-hidden', open);
     toggle?.setAttribute('aria-expanded', String(open));
     toggle?.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
   }
@@ -82,6 +88,11 @@ const navItems = [
   });
 
   menu?.addEventListener('click', () => setMenu(false));
+
+  // The menu is hidden from the `lg` breakpoint on; release the page there.
+  window.matchMedia('(width >= 64rem)').addEventListener('change', (event) => {
+    if (event.matches) setMenu(false);
+  });
 
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || menu?.classList.contains('hidden')) return;

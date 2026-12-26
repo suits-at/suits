@@ -58,8 +58,7 @@ The script captures a screenshot, creates a thumbnail, stores assets under `publ
 
 ## Environment Notes
 
-- The contact page renders a Google Static Maps image when `PUBLIC_GOOGLE_MAPS_API_KEY` or legacy `MAPS_KEY` is available.
-- Without a map key, the contact page intentionally shows a visible missing-key warning.
+- The contact page uses a static map image. See the README before changing it.
 - Local development usually runs on `http://localhost:4321/`.
 
 ## Verification
