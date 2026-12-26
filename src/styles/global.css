@@ -145,17 +145,17 @@
   }
 
   .mobile-menu {
-    @apply fixed inset-x-0 z-30 flex flex-col items-center justify-center gap-7 bg-surface text-center;
+    @apply fixed inset-x-0 z-30 flex flex-col items-center justify-center-safe gap-7 overflow-y-auto overscroll-contain bg-surface py-6 text-center;
     top: 72px;
     height: calc(100svh - 72px);
   }
 
   .mobile-menu a {
-    @apply relative text-[28px] leading-none text-suits-gray/65;
+    @apply relative text-[28px] leading-none text-suits-gray;
   }
 
   .mobile-menu a:hover {
-    @apply text-suits-gray;
+    @apply text-suits-link;
   }
 
   .page-shell {
@@ -224,15 +224,13 @@
 
   .static-map img {
     @apply aspect-[32/9] min-h-56 w-full object-cover sm:min-h-0;
-    /*
-     * Inverting keeps the gray SUITS marker readable, unlike a dark map style.
-     * The alt text gets inverted too, so black ends up light.
-     */
+    /* The alt text gets inverted too, so black ends up light. */
     @apply dark:text-black dark:hue-rotate-180 dark:invert-[0.88];
   }
 
-  .static-map-missing {
-    @apply flex min-h-56 w-full items-center justify-center border-2 border-dashed border-suits-blue bg-surface-muted p-6 text-center text-[20px] font-bold text-suits-gray sm:aspect-[32/9] sm:min-h-0;
+  .static-map-marker {
+    /* The tip points at the address in the center of the map image. */
+    @apply absolute bottom-1/2 left-1/2 mb-2 -translate-x-1/2 bg-surface px-3 py-2 shadow-md after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-8 after:border-b-0 after:border-transparent after:border-t-surface after:content-[''];
   }
 
   .reference-link {

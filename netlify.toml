@@ -11,3 +11,14 @@
   from = "/sitemap.xml"
   to = "/sitemap-index.xml"
   status = 301
+
+# File names in these folders change with their content (fonts by version).
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

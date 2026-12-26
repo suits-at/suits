@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { projects } from '@/data/projects';
+import { getImageSize } from '@/lib/image-size';
 
 export function getStaticPaths() {
   return projects.map((project) => ({
@@ -11,6 +12,7 @@ export function getStaticPaths() {
 
 const { project } = Astro.props;
 const hasWebsite = project.url.startsWith('http');
+const screenshotSize = await getImageSize(project.screenshot);
 ---
 
 <BaseLayout
@@ -20,28 +22,27 @@ const hasWebsite = project.url.startsWith('http');
   <section class="section">
     <h1 class="section-title">{project.title}</h1>
     <p class="mb-6 text-[20px]">Datum: {project.date}</p>
-    {
-      hasWebsite ? (
-        <p class="mb-6 text-[20px]">
-          Website:{' '}
-          <a href={project.url} target="_blank" rel="noopener">
-            {project.url}
-          </a>
-        </p>
-      ) : (
-        <p class="mb-6 text-[20px]">{project.url}</p>
-      )
-    }
+    {hasWebsite ? (
+      <p class="mb-6 text-[20px]">
+        Website:{' '}
+        <a href={project.url} target="_blank" rel="noopener">
+          {project.url}
+        </a>
+      </p>
+    ) : (
+      <p class="mb-6 text-[20px]">{project.url}</p>
+    )}
     <img
       src={project.screenshot}
       alt={`Screenshot von ${project.title}`}
       title={project.title}
+      {...screenshotSize}
       class="mb-8 w-full"
       loading="eager"
       decoding="async"
     />
-    <a href="/#referenzen" class="text-suits-gray hover:underline"
-      >zurück zu den Referenzen</a
-    >
+    <a href="/#referenzen" class="text-suits-gray hover:underline">
+      zurück zu den Referenzen
+    </a>
   </section>
 </BaseLayout>

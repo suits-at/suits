@@ -1,21 +1,23 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { about } from '@/data/profile';
+import { getImageSize } from '@/lib/image-size';
 import { renderMarkdown } from '@/lib/markdown';
 import aboutContent from '@/content/pages/about.md?raw';
+
+const imageSize = await getImageSize(about.image);
 ---
 
 <BaseLayout title={about.title}>
   <section class="section">
     <h1 class="section-title">{about.title}</h1>
-    <div
-      class="grid gap-8 sm:grid-cols-[minmax(14rem,24rem)_minmax(0,42rem)] sm:items-start lg:gap-24"
-    >
+    <div class="grid gap-8 sm:grid-cols-[minmax(14rem,24rem)_minmax(0,42rem)] sm:items-start lg:gap-24">
       <figure>
         <img
           src={about.image}
           alt="Sebastian Ulbel"
           title="Sebastian Ulbel"
+          {...imageSize}
           class="w-full max-w-96"
         />
       </figure>
