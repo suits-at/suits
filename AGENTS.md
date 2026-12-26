@@ -52,6 +52,7 @@ The script captures a screenshot, creates a thumbnail, stores assets under `publ
 - Prefer the existing shared classes in `src/styles/global.css` before adding one-off page styles.
 - Keep layout fixes site-wide when they concern shared page structure.
 - Preserve the restrained SUITS visual style: Work Sans, gray typography, blue accent, simple spacing, no decorative redesigns unless explicitly requested.
+- Support light and dark mode: use the theme colors from `global.css` (`bg-surface`, `text-suits-gray`, ...) instead of hardcoded colors, and the `dark:` variant for exceptions. Check both themes for visual work.
 - Keep pages responsive across mobile and large desktop viewports.
 - Use existing components (`Header`, `Footer`, `Icon`, `SuitsLogo`, `BrandIcon`) instead of duplicating markup.
 

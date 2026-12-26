@@ -1,6 +1,7 @@
 ---
 import Icon from '@/components/Icon.astro';
 import SuitsLogo from '@/components/SuitsLogo.astro';
+import ThemeToggle from '@/components/ThemeToggle.astro';
 
 const pathname = Astro.url.pathname;
 const navItems = [
@@ -17,30 +18,32 @@ const navItems = [
       <SuitsLogo class="h-10 w-[103px] sm:h-12 sm:w-[124px]" />
     </a>
 
-    <nav class="main-nav hidden lg:flex" aria-label="Hauptnavigation">
-      {
-        navItems.map((item) => (
+    <div class="flex items-center">
+      <nav class="main-nav hidden lg:flex" aria-label="Hauptnavigation">
+        {navItems.map((item) => (
           <a
             href={item.href}
             class:list={[!item.section && pathname === item.href && 'active']}
           >
             {item.label}
           </a>
-        ))
-      }
-    </nav>
+        ))}
+      </nav>
 
-    <button
-      id="menu-toggle"
-      class="icon-button lg:hidden"
-      type="button"
-      aria-label="Menü öffnen"
-      aria-controls="mobile-menu"
-      aria-expanded="false"
-    >
-      <Icon name="Menu" size={34} stroke-width={2.2} class="menu-open" />
-      <Icon name="X" size={34} stroke-width={2.2} class="menu-close hidden" />
-    </button>
+      <ThemeToggle />
+
+      <button
+        id="menu-toggle"
+        class="icon-button lg:hidden"
+        type="button"
+        aria-label="Menü öffnen"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+      >
+        <Icon name="Menu" size={34} stroke-width={2.2} class="menu-open" />
+        <Icon name="X" size={34} stroke-width={2.2} class="menu-close hidden" />
+      </button>
+    </div>
   </div>
 
   <nav
