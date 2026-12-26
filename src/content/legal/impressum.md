@@ -148,6 +148,10 @@ Eine Zusammenführung dieser Daten mit anderen Datenquellen wird nicht vorgenomm
 
 Die Erfassung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Der Websitebetreiber hat ein berechtigtes Interesse an der technisch fehlerfreien Darstellung und der Optimierung seiner Website – hierzu müssen die Server-Log-Files erfasst werden.
 
+#### Speicherung der Design-Einstellung
+
+Wenn Sie über die Schaltfläche in der Kopfzeile ein anderes Design (hell oder dunkel) wählen, als Ihr System vorgibt, wird diese Auswahl im lokalen Speicher (Local Storage) Ihres Browsers gespeichert, damit sie beim nächsten Besuch erhalten bleibt. Gespeichert wird ausschließlich der Wert „light“ oder „dark“. Diese Information wird weder an uns noch an Dritte übermittelt. Sie wird gelöscht, sobald Sie über die Schaltfläche wieder zum Design Ihres Systems wechseln oder die Websitedaten in Ihrem Browser löschen.
+
 #### Anfrage per E-Mail oder Telefon
 
 Wenn Sie uns per E-Mail oder Telefon kontaktieren, wird Ihre Anfrage inklusive aller daraus hervorgehenden personenbezogenen Daten (Name, Anfrage) zum Zwecke der Bearbeitung Ihres Anliegens bei uns gespeichert und verarbeitet. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.
